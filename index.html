@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capsule Strikers Press Kit</title>
+<meta name="description" content="Press kit for Capsule Strikers, a pinball × auto-battler × deckbuilding roguelike by SMB Games. Fact sheet, descriptions, screenshots, logos and key art.">
+<meta property="og:title" content="Capsule Strikers — Press Kit">
+<meta property="og:description" content="A pinball × auto-battler × deckbuilding roguelike. Coming to Steam in March 2027.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=M+PLUS+1p:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<!--
+  Capsule Strikers プレスキット（store_assets/presskit/README.md）。
+  ★文面はこのファイルを直し、node store_assets/presskit/make_presskit.js で site/ を組み立てる。
+  ★差し込み口（2 つの下線で囲んだ大文字の語）は make_presskit.js が置き換える。注記に同じ語を書かないこと。
+  ★言語は 5 つ（ja / en / zh / ko / ru）。data-l に入れた言語のときだけ出る（空白区切りで複数可）。
+-->
+<style>
+:root{
+  --ground:#EEF0F7; --surface:#F8F9FC; --edge:#CDD2E0;
+  --ink:#141832; --ink-2:#48506A; --slate:#636B88;
+  --accent:#0B7A99; --accent-line:#29C9EC; --hot:#C2186B;
+  --night:#0A0E22; --night-2:#121836; --night-ink:#E7EAF6;
+  --cyan:#35E3FF; --pink:#FF4FB5; --yellow:#FFD447;
+  --w:min(100% - 2rem, 74rem);
+  --step:clamp(.95rem,.9rem + .2vw,1.03rem);
+  color-scheme:light;
+}
+:root:not([data-theme="light"]){ @media (prefers-color-scheme:dark){
+  --ground:#0E1228; --surface:#161B36; --edge:#2A3157;
+  --ink:#E7EAF6; --ink-2:#AEB5D0; --slate:#8A92B2;
+  --accent:#5FE6FF; --accent-line:#2FB8D6; --hot:#FF6FC2;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --ground:#0E1228; --surface:#161B36; --edge:#2A3157;
+  --ink:#E7EAF6; --ink-2:#AEB5D0; --slate:#8A92B2;
+  --accent:#5FE6FF; --accent-line:#2FB8D6; --hot:#FF6FC2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"M PLUS 1p","Noto Sans SC","Noto Sans KR",system-ui,sans-serif;
+  font-size:var(--step); line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+:root[lang="zh"] body{font-family:"Noto Sans SC","M PLUS 1p",system-ui,sans-serif}
+:root[lang="ko"] body{font-family:"Noto Sans KR","M PLUS 1p",system-ui,sans-serif; word-break:keep-all}
+.wrap{width:var(--w); margin-inline:auto}
+img{max-width:100%}
+
+/* ── 夜の帯（テーマに関わらず常に暗い＝ゲームのネオンの盤面） ── */
+.hero{
+  background:
+    linear-gradient(180deg,rgba(10,14,34,.55),rgba(10,14,34,.92) 70%,var(--night)),
+    url("img/keyart.webp") center 30%/cover no-repeat, var(--night);
+  color:var(--night-ink); padding:3rem 0 2.4rem; border-bottom:2px solid var(--cyan);
+}
+.hero img.logo{display:none; width:min(100%,30rem); height:auto; margin:0 0 1rem; filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
+.hero img.logo.on{display:block}
+.hero .pitch{
+  font-weight:800; font-size:clamp(1.05rem,.95rem + .75vw,1.5rem); line-height:1.5;
+  color:#FFF; margin:0 0 .5rem; max-width:52rem; text-wrap:balance;
+  text-shadow:0 2px 12px rgba(0,0,0,.7);
+}
+/* 日本語・中国語は空白で折り返さないので、文節ごとに固めて境目でだけ改行させる */
+.hero .pitch > span{display:inline-block}
+.hero .sub{
+  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.78rem; letter-spacing:.22em;
+  color:var(--cyan); margin:0 0 1.5rem;
+}
+.chips{display:flex; flex-wrap:wrap; gap:.4rem}
+.chip{
+  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.75rem; letter-spacing:.04em;
+  padding:.3rem .62rem; border:1px solid #3A4373; border-radius:3px; color:#C9CEE6; background:rgba(10,14,34,.55);
+}
+.chip.hot{border-color:var(--pink); color:#FFB3DE}
+.chip.go{border-color:var(--yellow); color:var(--yellow)}
+.bar{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:space-between; padding:.75rem 0}
+.bar .stamp{font-family:"IBM Plex Mono",monospace; font-size:.74rem; letter-spacing:.06em; color:var(--slate)}
+.langtoggle{display:flex; flex-wrap:wrap; gap:.3rem}
+button.lg{
+  font-family:"IBM Plex Mono","Noto Sans SC","Noto Sans KR",monospace; font-size:.76rem; letter-spacing:.04em;
+  background:transparent; color:var(--slate); border:1px solid var(--edge);
+  padding:.3rem .6rem; min-height:2rem; border-radius:3px; cursor:pointer;
+}
+button.lg[aria-pressed="true"]{background:var(--accent-line); border-color:var(--accent-line); color:#0A0E22}
+button.lg:focus-visible,button.cp:focus-visible,a:focus-visible{outline:2px solid var(--accent-line); outline-offset:2px}
+
+/* ── 節 ── */
+section{padding:2.4rem 0; border-top:1px solid var(--edge)}
+section:first-of-type{border-top:none}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); margin:0 0 .45rem;
+}
+h2{font-family:inherit; font-weight:800; font-size:1.35rem; line-height:1.35; margin:0 0 1.1rem; text-wrap:balance}
+p{margin:0 0 .85rem; max-width:68ch}
+ul{margin:0 0 .9rem; padding-left:1.1rem; max-width:70ch}
+li{margin-bottom:.5rem}
+a{color:var(--accent); text-underline-offset:3px}
+
+/* ── 諸元表 ── */
+dl.facts{display:grid; grid-template-columns:minmax(7.5rem,12rem) 1fr; gap:0 .9rem; margin:0}
+dl.facts dt{
+  font-family:"IBM Plex Mono",monospace; font-size:.76rem; letter-spacing:.03em;
+  color:var(--slate); padding:.45rem 0; border-bottom:1px solid var(--edge);
+}
+dl.facts dd{margin:0; padding:.45rem 0; border-bottom:1px solid var(--edge); font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+
+/* ── 数量 ── */
+.nums{display:grid; grid-template-columns:repeat(auto-fit,minmax(8rem,1fr)); gap:1px; background:var(--edge); border:1px solid var(--edge)}
+.num{background:var(--surface); padding:.9rem .8rem}
+.num b{display:block; font-family:"M PLUS 1p",sans-serif; font-weight:800; font-size:1.65rem; line-height:1.1; color:var(--ink); font-variant-numeric:tabular-nums}
+.num span{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.04em; color:var(--slate)}
+
+/* ── 引用用の文面 ── */
+.copyblock{border:1px solid var(--edge); background:var(--surface); margin:0 0 .9rem}
+.copyhead{display:flex; justify-content:space-between; align-items:center; gap:.6rem; padding:.45rem .7rem; border-bottom:1px solid var(--edge)}
+.copyhead span{font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.06em; color:var(--slate)}
+button.cp{
+  font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.05em;
+  background:transparent; border:1px solid var(--edge); color:var(--ink-2);
+  padding:.25rem .6rem; min-height:1.9rem; border-radius:3px; cursor:pointer; white-space:nowrap;
+}
+button.cp:hover{border-color:var(--accent-line); color:var(--accent)}
+.copybody{padding:.75rem .7rem; margin:0; max-width:none; white-space:pre-line}
+
+/* ── 画像 ── */
+.shots{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.8rem}
+.shots figure{margin:0}
+.shots img{display:none; width:100%; height:auto; aspect-ratio:16/9; border:1px solid var(--edge); background:var(--night)}
+.shots img.on{display:block}
+.shots figcaption{font-size:.78rem; color:var(--slate); padding-top:.35rem; line-height:1.5}
+.shots figcaption span{display:none}
+.shots figcaption span.on{display:inline}
+
+/* ── ダウンロード ── */
+.dl{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.8rem}
+.dl a.card{display:flex; flex-direction:column; border:1px solid var(--edge); background:var(--surface); text-decoration:none; color:var(--ink)}
+.dl a.card:hover{border-color:var(--accent-line)}
+.dl .thumb{aspect-ratio:16/9; position:relative; background:var(--night); overflow:hidden}
+.dl .thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:.6rem}
+.dl .thumb.small img{padding:12% 30%}
+.dl .thumb.cover img{object-fit:cover; padding:0}
+.dl .meta{padding:.5rem .7rem}
+.dl .meta b{display:block; font-size:.88rem}
+.dl .meta small{font-family:"IBM Plex Mono",monospace; font-size:.7rem; color:var(--slate)}
+
+.note{border-left:3px solid var(--hot); padding:.1rem 0 .1rem .85rem; margin:0 0 1rem}
+.disc{font-size:.88rem; color:var(--ink-2); max-width:76ch}
+footer{border-top:1px solid var(--edge); padding:1.6rem 0 3rem; color:var(--slate); font-size:.82rem}
+footer p{max-width:none}
+[data-l]:not(.on){display:none !important}
+@media (prefers-reduced-motion:no-preference){button.cp,button.lg,a{transition:color .15s,border-color .15s,background-color .15s}}
+@media (max-width:34rem){ dl.facts{grid-template-columns:1fr} dl.facts dt{border-bottom:none; padding-bottom:0} .hero{padding-top:2.2rem} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" data-l="ja" src="img/logo_ja.webp" width="720" height="438" alt="カプセルストライカーズ">
+    <img class="logo" data-l="en ko ru" src="img/logo_en.webp" width="720" height="438" alt="Capsule Strikers">
+    <img class="logo" data-l="zh" src="img/logo_zh.webp" width="720" height="438" alt="胶囊突击队">
+    <p class="pitch" data-l="ja"><span>撃って、跳ねさせて、開く。</span><span>ピンボール × オート戦闘 ×</span><span>デッキ構築のローグライク。</span></p>
+    <p class="pitch" data-l="en">Launch. Bounce. Open. A pinball × auto-battler × deckbuilding roguelike.</p>
+    <p class="pitch" data-l="zh"><span>发射、弹跳、开启。</span><span>弹珠台 × 自动战斗 ×</span><span>卡组构筑的 Roguelike。</span></p>
+    <p class="pitch" data-l="ko">쏜다. 튕긴다. 연다. 핀볼 × 오토 배틀 × 덱빌딩 로그라이크.</p>
+    <p class="pitch" data-l="ru">Запуск. Отскок. Вскрытие. Пинбол × автобой × рогалик с колодой.</p>
+    <p class="sub">A PINBALL ROGUELIKE DECKBUILDER</p>
+    <div class="chips">
+      <span class="chip">WINDOWS / STEAM</span>
+      <span class="chip hot">COMING MARCH 2027</span>
+      <span class="chip go">FREE DEMO — DEC 2026</span>
+      <span class="chip">JA / EN / 简中 / 한국어 / RU</span>
+      <span class="chip">SOLO DEVELOPER</span>
+      <span class="chip">GODOT 4.6</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap bar">
+  <span class="stamp">PRESS KIT — UPDATED 2026.12.02</span>
+  <div class="langtoggle" role="group" aria-label="Language">
+    <button class="lg" data-set="ja" aria-pressed="false" lang="ja">日本語</button>
+    <button class="lg" data-set="en" aria-pressed="false" lang="en">ENGLISH</button>
+    <button class="lg" data-set="zh" aria-pressed="false" lang="zh">简体中文</button>
+    <button class="lg" data-set="ko" aria-pressed="false" lang="ko">한국어</button>
+    <button class="lg" data-set="ru" aria-pressed="false" lang="ru">РУССКИЙ</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section>
+  <p class="eyebrow">Fact sheet</p>
+  <h2 data-l="ja">基本情報</h2>
+  <h2 data-l="en">Fact sheet</h2>
+  <h2 data-l="zh">基本信息</h2>
+  <h2 data-l="ko">기본 정보</h2>
+  <h2 data-l="ru">Основные сведения</h2>
+  <dl class="facts">
+    <dt>TITLE</dt><dd>
+      <span data-l="ja">カプセルストライカーズ（Capsule Strikers）</span>
+      <span data-l="en ru">Capsule Strikers</span>
+      <span data-l="zh">胶囊突击队（Capsule Strikers）</span>
+      <span data-l="ko">캡슐 스트라이커즈 (Capsule Strikers)</span></dd>
+    <dt>DEVELOPER</dt><dd>
+      <span data-l="ja">SMB Games（日本・個人開発）</span>
+      <span data-l="en">SMB Games (one-person studio, Japan)</span>
+      <span data-l="zh">SMB Games（日本・个人开发）</span>
+      <span data-l="ko">SMB Games (일본・1인 개발)</span>
+      <span data-l="ru">SMB Games (инди-разработчик из Японии, один человек)</span></dd>
+    <dt>PUBLISHER</dt><dd>SMB Games</dd>
+    <dt>PLATFORM</dt><dd>Windows 10/11 (64-bit) — Steam</dd>
+    <dt>RELEASE</dt><dd>
+      <span data-l="ja">2027年3月16日 発売予定（日本時間）</span>
+      <span data-l="en">Coming March 15, 2027 (Pacific Time)</span>
+      <span data-l="zh">预计 2027年3月16日 发售（北京时间）</span>
+      <span data-l="ko">2027년 3월 16일 출시 예정 (한국 시간)</span>
+      <span data-l="ru">Выход 15 марта 2027 г. (по московскому времени)</span></dd>
+    <dt>DEMO</dt><dd>
+      <span data-l="ja">2026年12月、Steam で無料体験版を配信予定（ステージ 1〜10。セーブは製品版に引き継がれません）</span>
+      <span data-l="en">Free demo on Steam from December 2026 (stages 1–10; progress does not carry over to the full game)</span>
+      <span data-l="zh">2026年12月起在 Steam 提供免费试玩版（第1〜10关；存档不继承至正式版）</span>
+      <span data-l="ko">2026년 12월 Steam에서 무료 체험판 배포 예정 (1〜10스테이지. 세이브는 정식판으로 이어지지 않습니다)</span>
+      <span data-l="ru">Бесплатная демоверсия в Steam с декабря 2026 г. (этапы 1–10; прогресс не переносится в полную версию)</span></dd>
+    <dt>PRICE</dt><dd>
+      <span data-l="ja">Steam のストアページでお知らせします（地域ごとの価格）</span>
+      <span data-l="en">To be announced on the Steam store page (regional pricing)</span>
+      <span data-l="zh">将于 Steam 商店页面公布（各地区价格）</span>
+      <span data-l="ko">Steam 상점 페이지에서 안내 예정 (지역별 가격)</span>
+      <span data-l="ru">Будет объявлена на странице в Steam (региональные цены)</span></dd>
+    <dt>GENRE</dt><dd>
+      <span data-l="ja">ピンボール／ローグライク／デッキ構築／オートバトラー</span>
+      <span data-l="en">Pinball / roguelike deckbuilder / auto-battler</span>
+      <span data-l="zh">弹珠台／Roguelike 卡组构筑／自动战斗</span>
+      <span data-l="ko">핀볼／로그라이크 덱빌딩／오토 배틀러</span>
+      <span data-l="ru">Пинбол / рогалик с колодой / автобой</span></dd>
+    <dt>LANGUAGES</dt><dd>
+      <span data-l="ja">日本語・English・简体中文・한국어・Русский（画面の文字すべて／音声なし）</span>
+      <span data-l="en">English, Japanese, Simplified Chinese, Korean, Russian (all on-screen text; no voice acting)</span>
+      <span data-l="zh">简体中文・English・日本語・한국어・Русский（全部界面文字；无语音）</span>
+      <span data-l="ko">한국어・English・日本語・简体中文・Русский (화면의 모든 텍스트. 음성 없음)</span>
+      <span data-l="ru">Русский, английский, японский, упрощённый китайский, корейский (весь текст на экране; без озвучки)</span></dd>
+    <dt>CONTENT</dt><dd>
+      <span data-l="ja">全30ステージ・台6種・カプセル40種以上・レリック30種以上・ボス3体と中ボス3体</span>
+      <span data-l="en">30 stages, 6 tables, 40+ capsules, 30+ relics, 3 bosses and 3 mid-bosses</span>
+      <span data-l="zh">共30关・6种球台・40种以上胶囊・30种以上遗物・3位首领与3位中首领</span>
+      <span data-l="ko">전 30스테이지・테이블 6종・캡슐 40종 이상・유물 30종 이상・보스 3체와 중간 보스 3체</span>
+      <span data-l="ru">30 этапов, 6 столов, 40+ капсул, 30+ реликвий, 3 босса и 3 мини-босса</span></dd>
+    <dt>INPUT</dt><dd>
+      <span data-l="ja">マウス／キーボード</span>
+      <span data-l="en">Mouse / keyboard</span>
+      <span data-l="zh">鼠标／键盘</span>
+      <span data-l="ko">마우스／키보드</span>
+      <span data-l="ru">Мышь / клавиатура</span></dd>
+    <dt>ENGINE</dt><dd>Godot 4.6 / GDScript</dd>
+    <dt>STEAM</dt><dd><a href="https://store.steampowered.com/app/5539800/Capsule_Strikers/">store.steampowered.com/app/5539800</a></dd>
+    <dt>YOUTUBE</dt><dd><a href="https://www.youtube.com/@SMBGames2026">youtube.com/@SMBGames2026</a></dd>
+    <dt>CONTACT</dt><dd><a href="mailto:smbgames2026@gmail.com">smbgames2026@gmail.com</a></dd>
+  </dl>
+</section>
+
+<section>
+  <p class="eyebrow">Description</p>
+  <h2 data-l="ja">紹介文</h2>
+  <h2 data-l="en">Descriptions</h2>
+  <h2 data-l="zh">介绍文</h2>
+  <h2 data-l="ko">소개문</h2>
+  <h2 data-l="ru">Описание</h2>
+
+  <div data-l="ja">
+    <div class="copyblock"><div class="copyhead"><span>一行</span><button class="cp">コピー</button></div>
+      <p class="copybody">カプセル玉を撃って、跳ねさせて、開く。ピンボール×オート戦闘のデッキ構築ローグライク。</p></div>
+    <div class="copyblock"><div class="copyhead"><span>短め</span><button class="cp">コピー</button></div>
+      <p class="copybody">カプセル玉を撃ち出し、跳ね回らせ、開いて仲間を呼び出す。ピンボール × オート戦闘 × デッキ構築のローグライク。バンパーに当てるほど強く開く玉を、どこで開けるかはあなたの腕しだい。全 30 ステージ、台そのものを壊して現れるボスを倒し、ネオンの盤面を制覇しよう。</p></div>
+    <div class="copyblock"><div class="copyhead"><span>詳しく</span><button class="cp">コピー</button></div>
+      <div class="copybody">撃つ。跳ねる。開く。
+発射台から撃ち出すのは、兵士や魔法が詰まった「カプセル玉」。玉は盤面を跳ね回り、開いた場所に仲間が飛び出して、あとは自動で戦います。操作は発射の強さと、開けるタイミングだけ。それでも、同じ一手は二度とありません。
+
+■ 跳ねるほど強くなる
+バンパーに当たるたびに玉のレベルが上がり、強い状態で開きます。もう一度跳ねさせて欲張るか、穴に落ちる前に開けるか。台を揺らして玉の行き先を変えることもできます（揺らしすぎると TILT）。
+
+■ デッキを組んで、30 ステージを進む
+ステージを越えるたびにカプセルを 1 つ選び、デッキを育てます。40 種類以上のカプセルと 30 種類以上のレリックから、兵で固める・魔法を撃つほど強くなる・ゴーレムをまとめて自爆させる、といった組み方を見つけてください。1 ステージで撃てる数は限られています。
+
+■ 台を壊して現れるボス
+10 ステージごとに、盤面を作り変えてくるボスが待っています。壁を破り、床を割り、ギミックを止めてくる相手に、手持ちの玉でどう届かせるか。
+
+■ 何度でも遊べる
+負けても結晶を持ち帰り、次のランの初期デッキを強くできます。自分で難しくする「試練」と、特定の組み方でしか取れない「ビルドの印」も用意しています。</div></div>
+  </div>
+
+  <div data-l="en">
+    <div class="copyblock"><div class="copyhead"><span>One line</span><button class="cp">Copy</button></div>
+      <p class="copybody">Launch, bounce, open! A pinball × auto-battler roguelike deckbuilder.</p></div>
+    <div class="copyblock"><div class="copyhead"><span>Short</span><button class="cp">Copy</button></div>
+      <p class="copybody">Launch capsule balls, let them bounce, then crack them open to summon your army. A pinball × auto-battler × deckbuilding roguelike where every bumper hit powers up the capsule and you choose where it opens. Fight through 30 stages and beat the bosses that tear the table apart.</p></div>
+    <div class="copyblock"><div class="copyhead"><span>Long</span><button class="cp">Copy</button></div>
+      <div class="copybody">Launch. Bounce. Open.
+Your launcher fires capsule balls packed with soldiers and spells. Each ball bounces around the board, and wherever it opens, your allies burst out and fight on their own. You control just two things: how hard you launch, and when you open. No two shots ever play out the same.
+
+■ The more it bounces, the stronger it gets
+Every bumper hit raises the capsule's level, so it opens stronger. Push your luck for one more bounce, or open it before it drops down a hole? You can nudge the table to change a ball's path, too. Just don't nudge too much, or you'll TILT.
+
+■ Build a deck across 30 stages
+Pick one new capsule after every stage and grow your deck. With over 40 capsules and over 30 relics, you can stack an army of troops, make your spells stronger with every cast, or set off a row of golems at once. You only get a limited number of shots per stage.
+
+■ Bosses that break the table
+Every 10 stages, a boss rebuilds the board around you. They smash through the wall, split the floor, and shut down the table's features. How will you reach them with the balls you have?
+
+■ Play again and again
+Even when you lose, you keep your crystals and use them to strengthen the starting deck for your next run. Raise the difficulty yourself with Trials, and earn Build Emblems that only a certain kind of deck can win.</div></div>
+  </div>
+
+  <div data-l="zh">
+    <div class="copyblock"><div class="copyhead"><span>一行</span><button class="cp">复制</button></div>
+      <p class="copybody">发射、弹跳、开启！弹珠台 × 自动战斗的卡组构筑 Roguelike。</p></div>
+    <div class="copyblock"><div class="copyhead"><span>简短</span><button class="cp">复制</button></div>
+      <p class="copybody">发射胶囊弹珠，让它四处弹跳，再打开它召唤你的军队。弹珠台 × 自动战斗 × 卡组构筑的 Roguelike。每撞一次弹射器，胶囊就会变得更强，而在哪里开启全凭你的手感。闯过全部 30 关，击败把球台打碎登场的首领，征服这座霓虹盘面。</p></div>
+    <div class="copyblock"><div class="copyhead"><span>详细</span><button class="cp">复制</button></div>
+      <div class="copybody">发射。弹跳。开启。
+发射台打出的是装着士兵和法术的“胶囊弹珠”。弹珠在盘面上四处弹跳，在哪里开启，友军就在哪里登场，之后会自动战斗。你只需要决定两件事：发射的力度，以及开启的时机。即便如此，每一发都不会重样。
+
+■ 弹得越多越强
+每撞到一次弹射器，弹珠的等级就会提升，开启时更强。是贪心再弹一次，还是赶在掉进洞里之前开启？你还可以摇晃球台改变弹珠的方向（摇晃过度会 TILT）。
+
+■ 构筑牌组，挑战 30 关
+每通过一关就能选择 1 个胶囊，逐步强化牌组。40 种以上的胶囊和 30 种以上的遗物，可以用兵种堆出大军，让法术越放越强，或是让一排魔像同时自爆。每一关能发射的次数有限。
+
+■ 打碎球台登场的首领
+每隔 10 关，就有一个会改造盘面的首领在等着你。它们破墙而入、震裂地面、让机关停摆。用手里的弹珠，该怎么打到它们？
+
+■ 百玩不厌
+即使失败，也能带回结晶，强化下一局的初始牌组。还有自己提高难度的“试炼”，以及只有特定构筑才能拿到的“构筑之印”。</div></div>
+  </div>
+
+  <div data-l="ko">
+    <div class="copyblock"><div class="copyhead"><span>한 줄</span><button class="cp">복사</button></div>
+      <p class="copybody">캡슐을 쏘고, 튕기고, 연다! 핀볼 × 오토 배틀 덱빌딩 로그라이크.</p></div>
+    <div class="copyblock"><div class="copyhead"><span>짧게</span><button class="cp">복사</button></div>
+      <p class="copybody">캡슐 구슬을 쏘아 올려 튕기게 하고, 열어서 동료를 불러내세요. 핀볼 × 오토 배틀 × 덱빌딩 로그라이크. 범퍼에 맞힐수록 강하게 열리는 구슬을 어디서 열지는 당신의 실력에 달렸습니다. 전 30스테이지, 테이블 자체를 부수며 나타나는 보스를 쓰러뜨리고 네온 보드를 제패하세요.</p></div>
+    <div class="copyblock"><div class="copyhead"><span>자세히</span><button class="cp">복사</button></div>
+      <div class="copybody">쏜다. 튕긴다. 연다.
+발사대에서 쏘아 올리는 것은 병사와 마법이 가득 든 「캡슐 구슬」. 구슬은 보드 위를 튕겨 다니고, 열린 자리에서 동료가 튀어나와 그다음은 알아서 싸웁니다. 조작은 발사의 세기와 여는 타이밍뿐. 그래도 똑같은 한 수는 두 번 다시 없습니다.
+
+■ 튕길수록 강해진다
+범퍼에 맞을 때마다 구슬의 레벨이 올라 더 강한 상태로 열립니다. 한 번 더 튕기게 욕심을 낼까, 구멍에 떨어지기 전에 열까. 테이블을 흔들어 구슬의 방향을 바꿀 수도 있습니다(너무 흔들면 TILT).
+
+■ 덱을 짜며 30스테이지를 나아간다
+스테이지를 넘을 때마다 캡슐을 1개 골라 덱을 키웁니다. 40종 이상의 캡슐과 30종 이상의 유물로 병사로 굳히기, 마법을 쓸수록 강해지기, 골렘을 한꺼번에 자폭시키기 같은 조합을 찾아보세요. 1스테이지에서 쏠 수 있는 수는 한정되어 있습니다.
+
+■ 테이블을 부수며 나타나는 보스
+10스테이지마다 보드를 바꿔 놓는 보스가 기다립니다. 벽을 부수고, 바닥을 가르고, 기믹을 멈춰 버리는 상대에게 가진 구슬로 어떻게 닿게 할까.
+
+■ 몇 번이든 즐길 수 있다
+져도 결정을 가지고 돌아가 다음 런의 초기 덱을 강하게 할 수 있습니다. 스스로 난이도를 올리는 「시련」과 특정 조합으로만 얻을 수 있는 「빌드 문장」도 준비되어 있습니다.</div></div>
+  </div>
+
+  <div data-l="ru">
+    <div class="copyblock"><div class="copyhead"><span>Одной строкой</span><button class="cp">Копировать</button></div>
+      <p class="copybody">Запускай, отбивай, вскрывай! Пинбол × автобой × рогалик с колодой.</p></div>
+    <div class="copyblock"><div class="copyhead"><span>Коротко</span><button class="cp">Копировать</button></div>
+      <p class="copybody">Запускайте шары-капсулы, дайте им попрыгать и вскройте, чтобы призвать армию. Пинбол × автобой × рогалик с колодой: каждый удар о бампер усиливает капсулу, а где её вскрыть — решать вам. Пройдите 30 этапов и одолейте боссов, ломающих сам стол.</p></div>
+    <div class="copyblock"><div class="copyhead"><span>Подробно</span><button class="cp">Копировать</button></div>
+      <div class="copybody">Запуск. Отскок. Вскрытие.
+Пусковая установка стреляет шарами-капсулами, в которых спрятаны воины и заклинания. Шар скачет по полю, а там, где он вскроется, появятся союзники и сами вступят в бой. Вы управляете только силой запуска и моментом вскрытия. И всё же двух одинаковых выстрелов не бывает.
+
+■ Чем больше отскоков, тем сильнее
+Каждый удар о бампер повышает уровень капсулы, и она вскрывается сильнее. Рискнуть ради ещё одного отскока или вскрыть, пока шар не упал в яму? Стол можно толкать, чтобы изменить путь шара. Но не увлекайтесь: будет TILT.
+
+■ Соберите колоду и пройдите 30 этапов
+После каждого этапа вы выбираете новую капсулу и усиливаете колоду. Более 40 капсул и более 30 реликвий: соберите армию воинов, усиливайте заклинания с каждым применением или взорвите ряд големов разом. Число выстрелов на этап ограничено.
+
+■ Боссы, которые ломают стол
+Каждые 10 этапов вас ждёт босс, который перестраивает поле. Они проламывают стену, раскалывают пол и останавливают механизмы стола. Как достать их теми шарами, что у вас есть?
+
+■ Играйте снова и снова
+Даже после поражения кристаллы остаются у вас, и ими можно усилить стартовую колоду для следующего забега. Усложняйте игру сами с помощью «Испытаний» и зарабатывайте «Знаки сборки», которые даются только за определённую колоду.</div></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Volume</p>
+  <h2 data-l="ja">収録内容</h2>
+  <h2 data-l="en">Content</h2>
+  <h2 data-l="zh">内容量</h2>
+  <h2 data-l="ko">수록 내용</h2>
+  <h2 data-l="ru">Содержание</h2>
+  <div class="nums">
+    <div class="num"><b>30</b><span>STAGES</span></div>
+    <div class="num"><b>6</b><span>TABLES</span></div>
+    <div class="num"><b>40+</b><span>CAPSULES</span></div>
+    <div class="num"><b>30+</b><span>RELICS</span></div>
+    <div class="num"><b>3 + 3</b><span>BOSSES + MID-BOSSES</span></div>
+    <div class="num"><b>12</b><span>TRIALS</span></div>
+    <div class="num"><b>8</b><span>BUILD EMBLEMS</span></div>
+    <div class="num"><b>26</b><span>ACHIEVEMENTS</span></div>
+  </div>
+  <p style="margin-top:.9rem" data-l="ja">負けても結晶を持ち帰り、次のランの初期デッキを強くできます。全30ステージを越えたあとは、自分で難しくする「試練」と、特定の組み方でしか取れない「ビルドの印」が待っています。<br>※プレイ時間は腕前や組み方で大きく変わるため、時間ではなく内容量で記載しています。</p>
+  <p style="margin-top:.9rem" data-l="en">Even a lost run sends crystals home to strengthen your next starting deck. Beyond the 30 stages, Trials let you raise the difficulty your own way, and Build Emblems reward specific kinds of decks.<br>Note: playtime varies widely with skill and build, so this kit states volume rather than hours.</p>
+  <p style="margin-top:.9rem" data-l="zh">即使失败，也能带回结晶强化下一局的初始牌组。通关全部30关后，还有自行提高难度的“试炼”，以及只有特定构筑才能拿到的“构筑之印”。<br>※游玩时长因熟练度与构筑而差异很大，本资料以内容量而非时长标示。</p>
+  <p style="margin-top:.9rem" data-l="ko">져도 결정을 가지고 돌아가 다음 런의 초기 덱을 강하게 할 수 있습니다. 전 30스테이지를 넘은 뒤에는 스스로 난이도를 올리는 「시련」과 특정 조합으로만 얻을 수 있는 「빌드 문장」이 기다립니다.<br>※플레이 시간은 실력과 조합에 따라 크게 달라지므로, 시간이 아닌 내용량으로 적었습니다.</p>
+  <p style="margin-top:.9rem" data-l="ru">Даже проигранный забег приносит кристаллы, которыми можно усилить стартовую колоду. После 30 этапов вас ждут «Испытания», где вы сами повышаете сложность, и «Знаки сборки» за особые колоды.<br>Примечание: время прохождения сильно зависит от навыка и сборки, поэтому здесь указан объём контента, а не часы.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Key points</p>
+  <h2 data-l="ja">この作品の要点</h2>
+  <h2 data-l="en">What makes it different</h2>
+  <h2 data-l="zh">本作的要点</h2>
+  <h2 data-l="ko">이 작품의 포인트</h2>
+  <h2 data-l="ru">Чем игра отличается</h2>
+
+  <ul data-l="ja">
+    <li><b>ピンボールの玉が、そのまま部隊になる。</b>撃ち出したカプセル玉が開いた場所に、兵士や魔法が飛び出します。どこで開くかが、そのまま陣形と戦術になります。</li>
+    <li><b>跳ねるほど強くなる、だから欲張りたくなる。</b>バンパーに当たるたびに玉のレベルが上がります。もう一度跳ねさせるか、穴に落ちる前に開けるか。台を揺らして行き先を変えることもできます（揺らしすぎると TILT）。</li>
+    <li><b>操作は「強さ」と「開ける瞬間」だけ。</b>戦闘は自動で進みます。手数を絞ったぶん、一発ごとの判断が重くなります。</li>
+    <li><b>デッキ構築で毎回ちがう台になる。</b>40種以上のカプセルと30種以上のレリック。兵で固める、魔法を撃つほど強くする、ゴーレムをまとめて自爆させる——組み方は一つではありません。</li>
+    <li><b>ボスは台そのものを壊してくる。</b>外壁を破って現れる巨像、床を突き破る魔王。盤面ごと作り変えてくる相手に、手持ちの玉でどう届かせるかが試されます。</li>
+    <li><b>5ステージごとに台が変わる。</b>ネオンに光る6種類の台。見た目と音楽が幕ごとに切り替わります。</li>
+  </ul>
+  <ul data-l="en">
+    <li><b>The pinball is your army.</b> Wherever a capsule ball cracks open, soldiers or spells burst out onto the field. Where you open it becomes your formation and your tactic.</li>
+    <li><b>The more it bounces, the stronger it gets — so you get greedy.</b> Every bumper hit levels the capsule up. One more bounce, or open it before it drains? You can nudge the table, too (nudge too hard and you'll TILT).</li>
+    <li><b>Two inputs: power, and the moment you open.</b> Combat runs itself. Fewer inputs make every shot a real decision.</li>
+    <li><b>Deckbuilding makes every run a different table.</b> 40+ capsules and 30+ relics. Stack an army, grow your spells with every cast, or chain-detonate a row of golems — there's more than one way to build.</li>
+    <li><b>Bosses break the table itself.</b> A colossus smashes through the outer wall; a demon lord bursts up through the floor. Each one rebuilds the board, and you have to reach them with the balls you've got.</li>
+    <li><b>A new table every five stages.</b> Six neon-lit tables, each with its own look and music.</li>
+  </ul>
+  <ul data-l="zh">
+    <li><b>弹珠就是你的部队。</b>胶囊弹珠在哪里开启，士兵与法术就从哪里登场。在哪里开启，本身就是阵形与战术。</li>
+    <li><b>弹得越多越强，所以总想再贪一次。</b>每撞到一次弹射器，胶囊等级就会提升。再弹一次，还是赶在掉进洞里前开启？你还可以摇晃球台（摇晃过度会 TILT）。</li>
+    <li><b>操作只有“力度”与“开启的瞬间”。</b>战斗自动进行。手数越少，每一发的判断就越重。</li>
+    <li><b>卡组构筑让每一局都像不同的球台。</b>40种以上胶囊、30种以上遗物。堆出大军、让法术越放越强、让一排魔像同时自爆——构筑方式不止一种。</li>
+    <li><b>首领会把球台本身打碎。</b>破墙而出的巨像、从地面钻出的魔王。面对改造整个盘面的对手，你要用手里的弹珠想办法打到它们。</li>
+    <li><b>每5关更换一次球台。</b>6种霓虹闪耀的球台，外观与音乐随幕切换。</li>
+  </ul>
+  <ul data-l="ko">
+    <li><b>핀볼 구슬이 그대로 부대가 된다.</b> 캡슐 구슬이 열린 자리에서 병사와 마법이 튀어나옵니다. 어디서 여느냐가 곧 진형이자 전술입니다.</li>
+    <li><b>튕길수록 강해지니 욕심이 난다.</b> 범퍼에 맞을 때마다 구슬의 레벨이 오릅니다. 한 번 더 튕길까, 구멍에 빠지기 전에 열까. 테이블을 흔들어 방향을 바꿀 수도 있습니다(너무 흔들면 TILT).</li>
+    <li><b>조작은 「세기」와 「여는 순간」뿐.</b> 전투는 자동으로 진행됩니다. 조작이 적은 만큼 한 발 한 발의 판단이 무거워집니다.</li>
+    <li><b>덱빌딩으로 매번 다른 테이블.</b> 40종 이상의 캡슐과 30종 이상의 유물. 병사로 굳히기, 마법을 쓸수록 강해지기, 골렘을 한꺼번에 자폭시키기 — 조합은 하나가 아닙니다.</li>
+    <li><b>보스는 테이블 자체를 부순다.</b> 외벽을 부수고 나타나는 거상, 바닥을 뚫고 솟아오르는 마왕. 보드를 통째로 바꿔 놓는 상대에게 가진 구슬로 어떻게 닿을지가 관건입니다.</li>
+    <li><b>5스테이지마다 테이블이 바뀐다.</b> 네온으로 빛나는 6종의 테이블. 막마다 모습과 음악이 바뀝니다.</li>
+  </ul>
+  <ul data-l="ru">
+    <li><b>Шар для пинбола — это ваша армия.</b> Там, где вскрывается шар-капсула, на поле выскакивают воины или заклинания. Место вскрытия — это и построение, и тактика.</li>
+    <li><b>Чем больше отскоков, тем сильнее — и тем сильнее соблазн.</b> Каждый удар о бампер повышает уровень капсулы. Ещё один отскок или вскрыть, пока шар не упал? Стол можно толкать (переборщите — будет TILT).</li>
+    <li><b>Всего два действия: сила запуска и момент вскрытия.</b> Бой идёт сам. Чем меньше действий, тем весомее каждый выстрел.</li>
+    <li><b>Сборка колоды меняет каждый забег.</b> 40+ капсул и 30+ реликвий. Армия воинов, заклинания, крепнущие с каждым применением, или цепной подрыв големов — путей много.</li>
+    <li><b>Боссы ломают сам стол.</b> Колосс проламывает внешнюю стену, демон вырывается из-под пола. Каждый перестраивает поле, и достать их нужно теми шарами, что у вас есть.</li>
+    <li><b>Новый стол каждые пять этапов.</b> Шесть неоновых столов со своим видом и музыкой.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">Screenshots</p>
+  <h2 data-l="ja">スクリーンショット</h2>
+  <h2 data-l="en">Screenshots</h2>
+  <h2 data-l="zh">游戏截图</h2>
+  <h2 data-l="ko">스크린샷</h2>
+  <h2 data-l="ru">Скриншоты</h2>
+  <!-- 画像は make_presskit.js が差し込む（Steam 用と同じ 8 枚。選んだ言語の画面に切り替わる。クリックで原寸 1920×1080 の JPG） -->
+  <div class="shots">
+    <figure><a data-l="ja" href="full/capsule_strikers_ja_battle.jpg"><img class="shot" data-l="ja" loading="lazy" width="1280" height="720" src="img/ja_battle.webp" alt="玉が跳ね、床で部隊が戦う（ステージ 4）"></a><a data-l="en" href="full/capsule_strikers_en_battle.jpg"><img class="shot" data-l="en" loading="lazy" width="1280" height="720" src="img/en_battle.webp" alt="Balls bounce while your troops fight on the floor (Stage 4)"></a><a data-l="zh" href="full/capsule_strikers_zh_battle.jpg"><img class="shot" data-l="zh" loading="lazy" width="1280" height="720" src="img/zh_battle.webp" alt="弹珠弹跳，部队在地面作战（第4关）"></a><a data-l="ko" href="full/capsule_strikers_ko_battle.jpg"><img class="shot" data-l="ko" loading="lazy" width="1280" height="720" src="img/ko_battle.webp" alt="구슬이 튕기고 바닥에서 부대가 싸운다 (4스테이지)"></a><a data-l="ru" href="full/capsule_strikers_ru_battle.jpg"><img class="shot" data-l="ru" loading="lazy" width="1280" height="720" src="img/ru_battle.webp" alt="Шары скачут, а отряды сражаются внизу (этап 4)"></a><figcaption><span data-l="ja">玉が跳ね、床で部隊が戦う（ステージ 4）</span><span data-l="en">Balls bounce while your troops fight on the floor (Stage 4)</span><span data-l="zh">弹珠弹跳，部队在地面作战（第4关）</span><span data-l="ko">구슬이 튕기고 바닥에서 부대가 싸운다 (4스테이지)</span><span data-l="ru">Шары скачут, а отряды сражаются внизу (этап 4)</span></figcaption></figure>
+    <figure><a data-l="ja" href="full/capsule_strikers_ja_lvmax.jpg"><img class="shot" data-l="ja" loading="lazy" width="1280" height="720" src="img/ja_lvmax.webp" alt="跳ねさせ切った玉から、金に光る Lv10 のナイトが着地（ステージ 18）"></a><a data-l="en" href="full/capsule_strikers_en_lvmax.jpg"><img class="shot" data-l="en" loading="lazy" width="1280" height="720" src="img/en_lvmax.webp" alt="A fully charged capsule drops a golden Lv 10 Knight (Stage 18)"></a><a data-l="zh" href="full/capsule_strikers_zh_lvmax.jpg"><img class="shot" data-l="zh" loading="lazy" width="1280" height="720" src="img/zh_lvmax.webp" alt="弹满的胶囊落下金光闪闪的 Lv10 骑士（第18关）"></a><a data-l="ko" href="full/capsule_strikers_ko_lvmax.jpg"><img class="shot" data-l="ko" loading="lazy" width="1280" height="720" src="img/ko_lvmax.webp" alt="끝까지 튕긴 구슬에서 금빛 Lv10 나이트가 착지 (18스테이지)"></a><a data-l="ru" href="full/capsule_strikers_ru_lvmax.jpg"><img class="shot" data-l="ru" loading="lazy" width="1280" height="720" src="img/ru_lvmax.webp" alt="Полностью заряженная капсула выпускает золотого рыцаря 10-го уровня (этап 18)"></a><figcaption><span data-l="ja">跳ねさせ切った玉から、金に光る Lv10 のナイトが着地（ステージ 18）</span><span data-l="en">A fully charged capsule drops a golden Lv 10 Knight (Stage 18)</span><span data-l="zh">弹满的胶囊落下金光闪闪的 Lv10 骑士（第18关）</span><span data-l="ko">끝까지 튕긴 구슬에서 금빛 Lv10 나이트가 착지 (18스테이지)</span><span data-l="ru">Полностью заряженная капсула выпускает золотого рыцаря 10-го уровня (этап 18)</span></figcaption></figure>
+    <figure><a data-l="ja" href="full/capsule_strikers_ja_boss30.jpg"><img class="shot" data-l="ja" loading="lazy" width="1280" height="720" src="img/ja_boss30.webp" alt="最後のボス「大魔王」（ステージ 30）"></a><a data-l="en" href="full/capsule_strikers_en_boss30.jpg"><img class="shot" data-l="en" loading="lazy" width="1280" height="720" src="img/en_boss30.webp" alt="Final boss: the Archfiend (Stage 30)"></a><a data-l="zh" href="full/capsule_strikers_zh_boss30.jpg"><img class="shot" data-l="zh" loading="lazy" width="1280" height="720" src="img/zh_boss30.webp" alt="最终首领「大魔王」（第30关）"></a><a data-l="ko" href="full/capsule_strikers_ko_boss30.jpg"><img class="shot" data-l="ko" loading="lazy" width="1280" height="720" src="img/ko_boss30.webp" alt="최종 보스 「대마왕」 (30스테이지)"></a><a data-l="ru" href="full/capsule_strikers_ru_boss30.jpg"><img class="shot" data-l="ru" loading="lazy" width="1280" height="720" src="img/ru_boss30.webp" alt="Финальный босс — Архидемон (этап 30)"></a><figcaption><span data-l="ja">最後のボス「大魔王」（ステージ 30）</span><span data-l="en">Final boss: the Archfiend (Stage 30)</span><span data-l="zh">最终首领「大魔王」（第30关）</span><span data-l="ko">최종 보스 「대마왕」 (30스테이지)</span><span data-l="ru">Финальный босс — Архидемон (этап 30)</span></figcaption></figure>
+    <figure><a data-l="ja" href="full/capsule_strikers_ja_magic.jpg"><img class="shot" data-l="ja" loading="lazy" width="1280" height="720" src="img/ja_magic.webp" alt="大技の魔法「禁術」（ステージ 13）"></a><a data-l="en" href="full/capsule_strikers_en_magic.jpg"><img class="shot" data-l="en" loading="lazy" width="1280" height="720" src="img/en_magic.webp" alt="The ultimate spell: Forbidden Art (Stage 13)"></a><a data-l="zh" href="full/capsule_strikers_zh_magic.jpg"><img class="shot" data-l="zh" loading="lazy" width="1280" height="720" src="img/zh_magic.webp" alt="终极法术「禁术」（第13关）"></a><a data-l="ko" href="full/capsule_strikers_ko_magic.jpg"><img class="shot" data-l="ko" loading="lazy" width="1280" height="720" src="img/ko_magic.webp" alt="대마법 「금술」 (13스테이지)"></a><a data-l="ru" href="full/capsule_strikers_ru_magic.jpg"><img class="shot" data-l="ru" loading="lazy" width="1280" height="720" src="img/ru_magic.webp" alt="Высшее заклинание — Запретное искусство (этап 13)"></a><figcaption><span data-l="ja">大技の魔法「禁術」（ステージ 13）</span><span data-l="en">The ultimate spell: Forbidden Art (Stage 13)</span><span data-l="zh">终极法术「禁术」（第13关）</span><span data-l="ko">대마법 「금술」 (13스테이지)</span><span data-l="ru">Высшее заклинание — Запретное искусство (этап 13)</span></figcaption></figure>
+    <figure><a data-l="ja" href="full/capsule_strikers_ja_boss10.jpg"><img class="shot" data-l="ja" loading="lazy" width="1280" height="720" src="img/ja_boss10.webp" alt="第 1 幕のボス「岩の巨像」（ステージ 10）"></a><a data-l="en" href="full/capsule_strikers_en_boss10.jpg"><img class="shot" data-l="en" loading="lazy" width="1280" height="720" src="img/en_boss10.webp" alt="Act 1 boss: the Rock Colossus (Stage 10)"></a><a data-l="zh" href="full/capsule_strikers_zh_boss10.jpg"><img class="shot" data-l="zh" loading="lazy" width="1280" height="720" src="img/zh_boss10.webp" alt="第一幕首领「岩石巨像」（第10关）"></a><a data-l="ko" href="full/capsule_strikers_ko_boss10.jpg"><img class="shot" data-l="ko" loading="lazy" width="1280" height="720" src="img/ko_boss10.webp" alt="1막 보스 「바위 거상」 (10스테이지)"></a><a data-l="ru" href="full/capsule_strikers_ru_boss10.jpg"><img class="shot" data-l="ru" loading="lazy" width="1280" height="720" src="img/ru_boss10.webp" alt="Босс первого акта — Каменный колосс (этап 10)"></a><figcaption><span data-l="ja">第 1 幕のボス「岩の巨像」（ステージ 10）</span><span data-l="en">Act 1 boss: the Rock Colossus (Stage 10)</span><span data-l="zh">第一幕首领「岩石巨像」（第10关）</span><span data-l="ko">1막 보스 「바위 거상」 (10스테이지)</span><span data-l="ru">Босс первого акта — Каменный колосс (этап 10)</span></figcaption></figure>
+    <figure><a data-l="ja" href="full/capsule_strikers_ja_reward.jpg"><img class="shot" data-l="ja" loading="lazy" width="1280" height="720" src="img/ja_reward.webp" alt="ステージクリアの報酬（カプセル 3 択とレリック）"></a><a data-l="en" href="full/capsule_strikers_en_reward.jpg"><img class="shot" data-l="en" loading="lazy" width="1280" height="720" src="img/en_reward.webp" alt="Stage reward: pick one of three capsules, plus a relic"></a><a data-l="zh" href="full/capsule_strikers_zh_reward.jpg"><img class="shot" data-l="zh" loading="lazy" width="1280" height="720" src="img/zh_reward.webp" alt="过关奖励：三选一胶囊与遗物"></a><a data-l="ko" href="full/capsule_strikers_ko_reward.jpg"><img class="shot" data-l="ko" loading="lazy" width="1280" height="720" src="img/ko_reward.webp" alt="스테이지 클리어 보상: 캡슐 3택과 유물"></a><a data-l="ru" href="full/capsule_strikers_ru_reward.jpg"><img class="shot" data-l="ru" loading="lazy" width="1280" height="720" src="img/ru_reward.webp" alt="Награда за этап: одна капсула из трёх и реликвия"></a><figcaption><span data-l="ja">ステージクリアの報酬（カプセル 3 択とレリック）</span><span data-l="en">Stage reward: pick one of three capsules, plus a relic</span><span data-l="zh">过关奖励：三选一胶囊与遗物</span><span data-l="ko">스테이지 클리어 보상: 캡슐 3택과 유물</span><span data-l="ru">Награда за этап: одна капсула из трёх и реликвия</span></figcaption></figure>
+    <figure><a data-l="ja" href="full/capsule_strikers_ja_loadout.jpg"><img class="shot" data-l="ja" loading="lazy" width="1280" height="720" src="img/ja_loadout.webp" alt="初期デッキ編成（結晶で強くする）"></a><a data-l="en" href="full/capsule_strikers_en_loadout.jpg"><img class="shot" data-l="en" loading="lazy" width="1280" height="720" src="img/en_loadout.webp" alt="Starting deck loadout, upgraded with crystals"></a><a data-l="zh" href="full/capsule_strikers_zh_loadout.jpg"><img class="shot" data-l="zh" loading="lazy" width="1280" height="720" src="img/zh_loadout.webp" alt="初始牌组编成（用结晶强化）"></a><a data-l="ko" href="full/capsule_strikers_ko_loadout.jpg"><img class="shot" data-l="ko" loading="lazy" width="1280" height="720" src="img/ko_loadout.webp" alt="초기 덱 편성 (결정으로 강화)"></a><a data-l="ru" href="full/capsule_strikers_ru_loadout.jpg"><img class="shot" data-l="ru" loading="lazy" width="1280" height="720" src="img/ru_loadout.webp" alt="Стартовая колода, усиливаемая кристаллами"></a><figcaption><span data-l="ja">初期デッキ編成（結晶で強くする）</span><span data-l="en">Starting deck loadout, upgraded with crystals</span><span data-l="zh">初始牌组编成（用结晶强化）</span><span data-l="ko">초기 덱 편성 (결정으로 강화)</span><span data-l="ru">Стартовая колода, усиливаемая кристаллами</span></figcaption></figure>
+    <figure><a data-l="ja" href="full/capsule_strikers_ja_title.jpg"><img class="shot" data-l="ja" loading="lazy" width="1280" height="720" src="img/ja_title.webp" alt="タイトル画面"></a><a data-l="en" href="full/capsule_strikers_en_title.jpg"><img class="shot" data-l="en" loading="lazy" width="1280" height="720" src="img/en_title.webp" alt="Title screen"></a><a data-l="zh" href="full/capsule_strikers_zh_title.jpg"><img class="shot" data-l="zh" loading="lazy" width="1280" height="720" src="img/zh_title.webp" alt="标题画面"></a><a data-l="ko" href="full/capsule_strikers_ko_title.jpg"><img class="shot" data-l="ko" loading="lazy" width="1280" height="720" src="img/ko_title.webp" alt="타이틀 화면"></a><a data-l="ru" href="full/capsule_strikers_ru_title.jpg"><img class="shot" data-l="ru" loading="lazy" width="1280" height="720" src="img/ru_title.webp" alt="Титульный экран"></a><figcaption><span data-l="ja">タイトル画面</span><span data-l="en">Title screen</span><span data-l="zh">标题画面</span><span data-l="ko">타이틀 화면</span><span data-l="ru">Титульный экран</span></figcaption></figure>
+  </div>
+  <p style="margin-top:.9rem" data-l="ja">画像をクリックすると原寸（1920×1080・JPG）が開きます。紹介動画は Steam のストアページで公開しています。動画ファイルが必要な場合は、上記の連絡先までご請求ください。</p>
+  <p style="margin-top:.9rem" data-l="en">Click any image for the full-size 1920×1080 JPG. The trailer is on the Steam store page; email us if you need the video file.</p>
+  <p style="margin-top:.9rem" data-l="zh">点击图片可打开原尺寸（1920×1080・JPG）。宣传片已在 Steam 商店页面公开；如需视频文件，请通过上方地址联系我们。</p>
+  <p style="margin-top:.9rem" data-l="ko">이미지를 클릭하면 원본(1920×1080・JPG)이 열립니다. 트레일러는 Steam 상점 페이지에서 공개 중이며, 영상 파일이 필요하시면 위 연락처로 요청해 주세요.</p>
+  <p style="margin-top:.9rem" data-l="ru">Нажмите на изображение, чтобы открыть JPG 1920×1080. Трейлер — на странице игры в Steam; если нужен видеофайл, напишите нам.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Logos &amp; art</p>
+  <h2 data-l="ja">ロゴとキーアート</h2>
+  <h2 data-l="en">Logos &amp; key art</h2>
+  <h2 data-l="zh">Logo 与主视觉</h2>
+  <h2 data-l="ko">로고와 키 아트</h2>
+  <h2 data-l="ru">Логотипы и ключевой арт</h2>
+  <div class="dl">
+    <a class="card" href="dl/capsule_strikers_logo_en.png" download><div class="thumb"><img src="img/logo_en.webp" alt="Capsule Strikers logo (English)" loading="lazy"></div><div class="meta"><b>Logo — English</b><small>PNG · 1200×730 · transparent</small></div></a>
+    <a class="card" href="dl/capsule_strikers_logo_ja.png" download><div class="thumb"><img src="img/logo_ja.webp" alt="カプセルストライカーズ ロゴ（日本語）" loading="lazy"></div><div class="meta"><b>Logo — 日本語</b><small>PNG · 1200×730 · transparent</small></div></a>
+    <a class="card" href="dl/capsule_strikers_logo_zh.png" download><div class="thumb"><img src="img/logo_zh.webp" alt="胶囊突击队 Logo（简体中文）" loading="lazy"></div><div class="meta"><b>Logo — 简体中文</b><small>PNG · 1200×730 · transparent</small></div></a>
+    <a class="card" href="dl/capsule_strikers_keyart_3840x1240.png" download><div class="thumb cover"><img src="img/keyart.webp" alt="Capsule Strikers key art, no text" loading="lazy"></div><div class="meta"><b>Key art (no text)</b><small>PNG · 3840×1240</small></div></a>
+    <a class="card" href="dl/capsule_strikers_capsule_en_1232x706.png" download><div class="thumb cover"><img src="img/capsule_en.webp" alt="Capsule Strikers main capsule (English)" loading="lazy"></div><div class="meta"><b>Store capsule — English</b><small>PNG · 1232×706</small></div></a>
+    <a class="card" href="dl/capsule_strikers_icon_256.png" download><div class="thumb small"><img src="img/icon.png" alt="Capsule Strikers emblem icon" loading="lazy"></div><div class="meta"><b>Emblem icon</b><small>PNG · 256×256 · transparent</small></div></a>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Disclosure</p>
+  <h2 data-l="ja">AI生成コンテンツについて</h2>
+  <h2 data-l="en">AI-generated content disclosure</h2>
+  <h2 data-l="zh">关于生成式AI内容</h2>
+  <h2 data-l="ko">AI 생성 콘텐츠에 대해</h2>
+  <h2 data-l="ru">Об ИИ-контенте</h2>
+  <div class="note">
+    <p data-l="ja" style="margin:0">絵・音楽の制作と、英語・中国語・韓国語・ロシア語への翻訳に生成AIを使用しています。Steam のストアページでも同じ内容を開示しています。効果音はゲーム自身のコードによる合成です。<b>ゲームの実行中にAIが何かを生成することはありません</b>（すべて事前に生成し、開発者が選別・加工したものです）。</p>
+    <p data-l="en" style="margin:0">This game uses generative AI for its art and music, and for translating the text into English, Chinese, Korean and Russian — disclosed the same way on the Steam page. Sound effects are synthesized by the game's own code. <b>No AI content is generated while the game runs</b>; everything was pre-generated and then curated and edited by the developer.</p>
+    <p data-l="zh" style="margin:0">本作在美术、音乐，以及英文・中文・韩文・俄文的翻译中使用了生成式AI，Steam 商店页面也作了同样的说明。音效由游戏自身的代码合成。<b>游戏运行期间不会生成任何AI内容</b>（全部为事前生成，并经开发者筛选与加工）。</p>
+    <p data-l="ko" style="margin:0">그림・음악 제작과 영어・중국어・한국어・러시아어 번역에 생성형 AI를 사용했습니다. Steam 상점 페이지에도 같은 내용을 공개하고 있습니다. 효과음은 게임 자체 코드로 합성합니다. <b>게임 실행 중에 AI가 무언가를 생성하는 일은 없습니다</b>(모두 사전에 생성하고 개발자가 선별・가공했습니다).</p>
+    <p data-l="ru" style="margin:0">В игре использован генеративный ИИ для графики, музыки и перевода текста на английский, китайский, корейский и русский — это так же указано на странице в Steam. Звуковые эффекты синтезирует код самой игры. <b>Во время игры ИИ ничего не генерирует</b>: всё создано заранее, а затем отобрано и обработано разработчиком.</p>
+  </div>
+  <p class="disc">All character, enemy and boss artwork, the table backgrounds and board parts, the card and relic icons, the title key art and the logo emblem were pre-generated using OpenAI's ChatGPT image generation, then curated and edited by the developer (background removal, trimming, resizing, pose alignment and in-game integration). All background music was pre-generated using Google's Gemini music generation and curated by the developer. The English, Simplified Chinese, Korean and Russian text was translated from the original Japanese with the help of Anthropic's Claude. Sound effects are procedurally synthesized by the game's own code. The game does not generate any AI content at runtime and does not connect to the internet.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Developer</p>
+  <h2 data-l="ja">開発者について</h2>
+  <h2 data-l="en">About the developer</h2>
+  <h2 data-l="zh">关于开发者</h2>
+  <h2 data-l="ko">개발자 소개</h2>
+  <h2 data-l="ru">О разработчике</h2>
+  <div data-l="ja">
+    <p>SMB Games は、日本で活動する個人開発の屋号です。『カプセルストライカーズ』は『Siegecrawler』に続く2作目の Steam タイトルで、企画から実装・調整・演出まですべてを一人で行い、Godot 4 で制作しました。玉が跳ねる手触りと、開いた瞬間の気持ちよさに最も時間を費やしています。</p>
+    <p><b>取材・実況配信について:</b> 収益化を含む配信・動画投稿を歓迎します。許諾の申請は不要です。レビュー用キーのご請求、インタビューのご依頼はメールで承ります（キーのご請求の際は、媒体名・チャンネルの URL をお書き添えください）。</p>
+  </div>
+  <div data-l="en">
+    <p>SMB Games is a one-person studio based in Japan. Capsule Strikers is its second Steam title after Siegecrawler, made in Godot 4 — design, code, balance and presentation all by one person. Most of the time went into how the ball feels as it bounces, and the burst when a capsule opens.</p>
+    <p><b>Coverage &amp; streaming:</b> Let's Plays and monetized videos are welcome — no permission needed. Review keys and interview requests by email (please include your outlet or channel URL with key requests).</p>
+  </div>
+  <div data-l="zh">
+    <p>SMB Games 是一位日本个人开发者所使用的名义。《胶囊突击队》是继《Siegecrawler》之后的第二款 Steam 作品，使用 Godot 4 开发——从企划到实现、调整与演出全部由一人完成。最多的时间，花在了弹珠弹跳的手感，以及胶囊开启瞬间的爽快感上。</p>
+    <p><b>关于报道与直播：</b>欢迎包含盈利内容的直播与视频投稿，无需另行申请授权。评测密钥与采访请通过邮件联系（申请密钥时请附上媒体名称或频道链接）。</p>
+  </div>
+  <div data-l="ko">
+    <p>SMB Games는 일본에서 활동하는 1인 개발자의 명의입니다. 『캡슐 스트라이커즈』는 『Siegecrawler』에 이은 두 번째 Steam 타이틀로, 기획부터 구현・조정・연출까지 모두 혼자 Godot 4로 제작했습니다. 구슬이 튕기는 손맛과 캡슐이 열리는 순간의 쾌감에 가장 많은 시간을 들였습니다.</p>
+    <p><b>취재・실황 방송에 대해:</b> 수익 창출을 포함한 방송・영상 투고를 환영합니다. 허락을 받으실 필요는 없습니다. 리뷰용 키 요청과 인터뷰 의뢰는 메일로 받습니다(키를 요청하실 때는 매체명이나 채널 URL을 함께 적어 주세요).</p>
+  </div>
+  <div data-l="ru">
+    <p>SMB Games — псевдоним японского инди-разработчика, работающего в одиночку. Capsule Strikers — его вторая игра в Steam после Siegecrawler, сделанная на Godot 4: дизайн, код, баланс и подача — всё одним человеком. Больше всего времени ушло на ощущение от отскоков шара и на тот самый миг, когда капсула вскрывается.</p>
+    <p><b>Прессе и стримерам:</b> летсплеи и монетизированные видео приветствуются — разрешение не требуется. Ключи для обзоров и интервью — по почте (в запросе ключа укажите издание или ссылку на канал).</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p style="margin:0">Capsule Strikers — SMB Games / <a href="mailto:smbgames2026@gmail.com">smbgames2026@gmail.com</a> / <a href="https://store.steampowered.com/app/5539800/Capsule_Strikers/">Steam</a> / <a href="https://www.youtube.com/@SMBGames2026">YouTube</a> / <a href="privacy.html">Privacy</a></p>
+</footer>
+
+<script>
+(function(){
+  var LANGS=['ja','en','zh','ko','ru'];
+  var btns=[].slice.call(document.querySelectorAll('button.lg'));
+  function has(n,l){ return (' '+(n.getAttribute('data-l')||'')+' ').indexOf(' '+l+' ')>=0; }
+  function set(l){
+    document.querySelectorAll('[data-l]').forEach(function(n){ n.classList.toggle('on', has(n,l)); });
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-set')===l)); });
+    document.documentElement.lang = l;
+    try{ localStorage.setItem('cs-presskit-lang', l); }catch(e){}
+  }
+  function pick(){
+    try{ var q=new URLSearchParams(location.search).get('lang'); if(LANGS.indexOf(q)>=0) return q; }catch(e){}
+    try{ var s=localStorage.getItem('cs-presskit-lang'); if(LANGS.indexOf(s)>=0) return s; }catch(e){}
+    var nav=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);
+    for(var i=0;i<nav.length;i++){ var c=String(nav[i]).toLowerCase().slice(0,2); if(LANGS.indexOf(c)>=0) return c; }
+    return 'en';
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ set(b.getAttribute('data-set')); }); });
+  set(pick());
+
+  document.querySelectorAll('button.cp').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.closest('.copyblock').querySelector('.copybody').textContent.trim();
+      var done=function(){ var o=b.textContent; b.textContent='COPIED'; setTimeout(function(){b.textContent=o},1400); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(done,function(){fallback(b)});
+      } else { fallback(b); }
+    });
+  });
+  function fallback(b){
+    var el=b.closest('.copyblock').querySelector('.copybody');
+    var r=document.createRange(); r.selectNodeContents(el);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var o=b.textContent; b.textContent='SELECTED — Ctrl+C';
+    setTimeout(function(){b.textContent=o},2200);
+  }
+})();
+</script>
+</body>
+</html>
